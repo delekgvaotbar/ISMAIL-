@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaqabEdu AI | منصة تحليلات التعليم | פלטפורמת ניתוח חינוך</title>
+  <meta name="description" content="AI-powered education analytics platform for the Bedouin sector in the Negev" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-emoji">🎓</span>
+      <span class="logo-name">NaqabEdu <span class="logo-ai">AI</span></span>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#features" data-i18n="nav.features">المميزات</a>
+      <a href="#stats" data-i18n="nav.stats">الإحصاءات</a>
+      <a href="#pricing" data-i18n="nav.pricing">الأسعار</a>
+      <a href="#contact" data-i18n="nav.contact">تواصل</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('ar')">عربي</button>
+        <button class="lang-btn" onclick="setLang('he')">עברית</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="index.html" class="btn-nav-cta" data-i18n="nav.dashboard">لوحة التحكم</a>
+    </div>
+
+    <button class="hamburger" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-container">
+    <div class="hero-badge" data-i18n="hero.badge">🤖 مدعوم بالذكاء الاصطناعي</div>
+    <h1 class="hero-title" data-i18n="hero.title">
+      منصة تحليلات التعليم<br/>
+      <span class="gradient-text">للقطاع البدوي في النقب</span>
+    </h1>
+    <p class="hero-desc" data-i18n="hero.desc">
+      بيانات حقيقية. تحليلات AI. قرارات أفضل.<br/>
+      نساعد الباحثين والبلديات والأهالي على فهم وتحسين التعليم.
+    </p>
+    <div class="hero-actions">
+      <a href="index.html" class="btn-primary-lg" data-i18n="hero.cta">ابدأ مجاناً</a>
+      <a href="#features" class="btn-outline-lg" data-i18n="hero.demo">شاهد العرض</a>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">45K+</div>
+        <div class="stat-lbl" data-i18n="hero.stat1">طالب بدوي</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-lbl" data-i18n="hero.stat2">مدرسة محللة</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">AI</div>
+        <div class="stat-lbl" data-i18n="hero.stat3">تنبؤ بالتسرب</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl" data-i18n="hero.stat4">لغات مدعومة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GAP ALERT ===== -->
+<section class="gap-alert">
+  <div class="container">
+    <div class="gap-alert-inner">
+      <div class="gap-icon">⚠️</div>
+      <div class="gap-content">
+        <div class="gap-title" data-i18n="gap.title">الفجوة التعليمية — أرقام لا يمكن تجاهلها</div>
+        <div class="gap-numbers">
+          <div class="gap-num">
+            <span class="gap-val red">₪6,300</span>
+            <span class="gap-desc" data-i18n="gap.funding">فجوة التمويل لكل طالب</span>
+          </div>
+          <div class="gap-num">
+            <span class="gap-val orange">35.6%</span>
+            <span class="gap-desc" data-i18n="gap.bagrut">فجوة البجروت</span>
+          </div>
+          <div class="gap-num">
+            <span class="gap-val red">3×</span>
+            <span class="gap-desc" data-i18n="gap.dropout">معدل التسرب أعلى بـ 3 أضعاف</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="features.badge">المميزات</div>
+      <h2 data-i18n="features.title">كل ما تحتاجه لتحليل التعليم</h2>
+      <p data-i18n="features.desc">منصة متكاملة تجمع البيانات والذكاء الاصطناعي وأدوات التقارير</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 data-i18n="f1.title">لوحة تحكم تفاعلية</h3>
+        <p data-i18n="f1.desc">رسوم بيانية متقدمة وإحصاءات فورية لكل مدرسة ومنطقة</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3 data-i18n="f2.title">توقعات الذكاء الاصطناعي</h3>
+        <p data-i18n="f2.desc">نماذج AI لتوقع التسرب وأداء البجروت مع توصيات مخصصة</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <h3 data-i18n="f3.title">تحليل الفجوة</h3>
+        <p data-i18n="f3.desc">مقارنة شاملة بين القطاعات في التمويل والأداء والبنية التحتية</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3 data-i18n="f4.title">اختيار المدرسة</h3>
+        <p data-i18n="f4.desc">نظام ذكي يساعد الأهالي على اختيار أفضل مدرسة حسب احتياجاتهم</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3 data-i18n="f5.title">API للباحثين</h3>
+        <p data-i18n="f5.desc">واجهة برمجية جاهزة للجامعات ومراكز الأبحاث مع CSV export</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3 data-i18n="f6.title">تقارير تلقائية</h3>
+        <p data-i18n="f6.desc">تقارير دورية جاهزة للبلديات والجمعيات والإعلام</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3 data-i18n="f7.title">تطبيق موبايل</h3>
+        <p data-i18n="f7.desc">تطبيق iOS وAndroid بتصميم سهل مثل تطبيقات ميتا</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3 data-i18n="f8.title">متعدد اللغات</h3>
+        <p data-i18n="f8.desc">دعم كامل للعربية والعبرية والإنجليزية في كل أجزاء المنصة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="section-header light">
+      <div class="section-badge" data-i18n="stats.badge">الإحصاءات</div>
+      <h2 data-i18n="stats.title">أرقام تعكس الواقع</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🏫</div>
+        <div class="stat-big">17.8%</div>
+        <div class="stat-label" data-i18n="s1">معدل التسرب البدوي</div>
+        <div class="stat-compare" data-i18n="s1c">مقابل 6.2% في القطاع اليهودي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <div class="stat-big">41.2%</div>
+        <div class="stat-label" data-i18n="s2">معدل البجروت البدوي</div>
+        <div class="stat-compare" data-i18n="s2c">مقابل 76.8% في القطاع اليهودي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-big">₪8,600</div>
+        <div class="stat-label" data-i18n="s3">تمويل سنوي للطالب البدوي</div>
+        <div class="stat-compare" data-i18n="s3c">مقابل ₪14,900 في القطاع اليهودي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-big">45,000</div>
+        <div class="stat-label" data-i18n="s4">طالب بدوي في النقب</div>
+        <div class="stat-compare" data-i18n="s4c">يستحقون تعليماً متساوياً</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHO USES IT ===== -->
+<section class="users-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="users.badge">من يستخدم المنصة؟</div>
+      <h2 data-i18n="users.title">مصمم لكل مهتم بالتعليم</h2>
+    </div>
+    <div class="users-grid">
+      <div class="user-card">
+        <div class="user-icon">🏛️</div>
+        <h3 data-i18n="u1.title">البلديات</h3>
+        <p data-i18n="u1.desc">قرارات سياسية مبنية على بيانات حقيقية لتحسين التعليم المحلي</p>
+      </div>
+      <div class="user-card">
+        <div class="user-icon">🔬</div>
+        <h3 data-i18n="u2.title">الباحثون والجامعات</h3>
+        <p data-i18n="u2.desc">بيانات نظيفة وAPI جاهز للأبحاث الأكاديمية والدراسات المقارنة</p>
+      </div>
+      <div class="user-card">
+        <div class="user-icon">👨‍👩‍👧</div>
+        <h3 data-i18n="u3.title">الأهالي</h3>
+        <p data-i18n="u3.desc">أدوات سهلة لاختيار أفضل مدرسة وفهم حقوق أبنائهم</p>
+      </div>
+      <div class="user-card">
+        <div class="user-icon">📰</div>
+        <h3 data-i18n="u4.title">الإعلام والصحفيون</h3>
+        <p data-i18n="u4.desc">تقارير جاهزة وبيانات موثوقة لتغطية قضايا التعليم</p>
+      </div>
+      <div class="user-card">
+        <div class="user-icon">🤝</div>
+        <h3 data-i18n="u5.title">الجمعيات التعليمية</h3>
+        <p data-i18n="u5.desc">تحديد أولويات التدخل والمناطق الأكثر احتياجاً للدعم</p>
+      </div>
+      <div class="user-card">
+        <div class="user-icon">🏦</div>
+        <h3 data-i18n="u6.title">المستثمرون والممولون</h3>
+        <p data-i18n="u6.desc">قياس الأثر الاجتماعي وتحديد المشاريع ذات التأثير الأعلى</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="pricing.badge">الأسعار</div>
+      <h2 data-i18n="pricing.title">خطط تناسب كل احتياج</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier" data-i18n="p1.tier">مجاني</div>
+        <div class="price-amount">₪0</div>
+        <div class="price-period" data-i18n="p1.period">للأبد</div>
+        <ul class="price-features">
+          <li>✅ <span data-i18n="p1.f1">لوحة التحكم الأساسية</span></li>
+          <li>✅ <span data-i18n="p1.f2">بيانات المدارس العامة</span></li>
+          <li>✅ <span data-i18n="p1.f3">تحليل الفجوة</span></li>
+          <li>❌ <span data-i18n="p1.f4">توقعات AI</span></li>
+          <li>❌ <span data-i18n="p1.f5">API access</span></li>
+        </ul>
+        <a href="index.html" class="btn-price-outline" data-i18n="p1.cta">ابدأ الآن</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-popular" data-i18n="popular">الأكثر شيوعاً</div>
+        <div class="price-tier" data-i18n="p2.tier">مؤسسي</div>
+        <div class="price-amount">₪499</div>
+        <div class="price-period" data-i18n="p2.period">شهرياً</div>
+        <ul class="price-features">
+          <li>✅ <span data-i18n="p2.f1">كل مميزات المجاني</span></li>
+          <li>✅ <span data-i18n="p2.f2">توقعات AI غير محدودة</span></li>
+          <li>✅ <span data-i18n="p2.f3">تقارير PDF تلقائية</span></li>
+          <li>✅ <span data-i18n="p2.f4">API access (1000 طلب/يوم)</span></li>
+          <li>✅ <span data-i18n="p2.f5">دعم عبر واتساب</span></li>
+        </ul>
+        <a href="#contact" class="btn-price" data-i18n="p2.cta">تواصل معنا</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier" data-i18n="p3.tier">بحثي / حكومي</div>
+        <div class="price-amount" data-i18n="p3.amount">مخصص</div>
+        <div class="price-period" data-i18n="p3.period">حسب الاتفاق</div>
+        <ul class="price-features">
+          <li>✅ <span data-i18n="p3.f1">بيانات خام كاملة</span></li>
+          <li>✅ <span data-i18n="p3.f2">API غير محدود</span></li>
+          <li>✅ <span data-i18n="p3.f3">نماذج AI مخصصة</span></li>
+          <li>✅ <span data-i18n="p3.f4">لوحة admin خاصة</span></li>
+          <li>✅ <span data-i18n="p3.f5">SLA وتدريب</span></li>
+        </ul>
+        <a href="#contact" class="btn-price-outline" data-i18n="p3.cta">تحدث معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-icon">🚀</div>
+      <h2 data-i18n="cta.title">هل أنت مستعد لتغيير التعليم؟</h2>
+      <p data-i18n="cta.desc">انضم إلى الباحثين والناشطين والبلديات الذين يستخدمون البيانات لصنع فرق حقيقي</p>
+      <div class="cta-actions">
+        <a href="index.html" class="btn-primary-lg" data-i18n="cta.btn1">ابدأ مجاناً الآن</a>
+        <a href="admin.html" class="btn-outline-lg" data-i18n="cta.btn2">لوحة الإدارة</a>
+      </div>
+      <div class="app-badges">
+        <div class="app-badge" data-i18n="app.ios">📱 iOS قريباً</div>
+        <div class="app-badge" data-i18n="app.android">🤖 Android قريباً</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-i18n="contact.badge">تواصل</div>
+      <h2 data-i18n="contact.title">تواصل معنا</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label" data-i18n="c.email">البريد الإلكتروني</div>
+            <div class="contact-val">info@negev-edu-ai.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-val">+972-50-XXX-XXXX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label" data-i18n="c.region">المنطقة</div>
+            <div class="contact-val" data-i18n="c.region.val">النقب — إسرائيل</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <input type="text" placeholder="الاسم الكامل" data-i18n-ph="form.name" required />
+        <input type="email" placeholder="البريد الإلكتروني" data-i18n-ph="form.email" required />
+        <select>
+          <option value="" data-i18n="form.type">نوع الاستفسار</option>
+          <option data-i18n="form.t1">بلدية / حكومي</option>
+          <option data-i18n="form.t2">باحث / جامعة</option>
+          <option data-i18n="form.t3">جمعية تعليمية</option>
+          <option data-i18n="form.t4">أهل / مواطن</option>
+          <option data-i18n="form.t5">إعلام</option>
+        </select>
+        <textarea placeholder="رسالتك..." data-i18n-ph="form.msg" rows="4" required></textarea>
+        <button type="submit" class="btn-primary-lg" data-i18n="form.send">إرسال</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px">
+          <span class="logo-emoji">🎓</span>
+          <span class="logo-name">NaqabEdu <span class="logo-ai">AI</span></span>
+        </div>
+        <p data-i18n="footer.desc">منصة تحليلات التعليم للقطاع البدوي في النقب</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer.platform">المنصة</div>
+          <a href="index.html" data-i18n="footer.dashboard">لوحة التحكم</a>
+          <a href="admin.html" data-i18n="footer.admin">الإدارة</a>
+          <a href="#features" data-i18n="footer.features">المميزات</a>
+          <a href="#pricing" data-i18n="footer.pricing">الأسعار</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer.data">البيانات</div>
+          <a href="#" data-i18n="footer.api">API docs</a>
+          <a href="#" data-i18n="footer.schools">قاعدة المدارس</a>
+          <a href="#" data-i18n="footer.reports">التقارير</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copy">© 2024 NaqabEdu AI — جميع الحقوق محفوظة</span>
+      <div class="footer-langs">
+        <button onclick="setLang('ar')">عربي</button>
+        <button onclick="setLang('he')">עברית</button>
+        <button onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

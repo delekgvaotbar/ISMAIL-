@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تحليلات التعليم البدوي | AI Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🎓</div>
+    <div class="logo-text">
+      <span class="logo-title">منصة التعليم</span>
+      <span class="logo-sub">AI Analytics</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">📊</span>
+      <span>لوحة التحكم</span>
+    </a>
+    <a href="#" class="nav-item" data-page="schools">
+      <span class="nav-icon">🏫</span>
+      <span>المدارس</span>
+    </a>
+    <a href="#" class="nav-item" data-page="gap">
+      <span class="nav-icon">⚖️</span>
+      <span>تحليل الفجوة</span>
+    </a>
+    <a href="#" class="nav-item" data-page="predict">
+      <span class="nav-icon">🤖</span>
+      <span>توقعات AI</span>
+    </a>
+    <a href="#" class="nav-item" data-page="recommender">
+      <span class="nav-icon">🔍</span>
+      <span>اختيار مدرسة</span>
+    </a>
+    <a href="#" class="nav-item" data-page="reports">
+      <span class="nav-icon">📋</span>
+      <span>التقارير</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="badge-online">● متصل</div>
+    <div class="sidebar-version">نسخة 1.0.0 — 2024</div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<div class="main-wrapper">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title" id="page-title">لوحة التحكم الرئيسية</div>
+    <div class="topbar-actions">
+      <span class="sector-badge">القطاع البدوي — النقب</span>
+      <button class="btn-refresh" onclick="loadCurrentPage()">🔄 تحديث</button>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="content" id="main-content">
+
+    <!-- ===== PAGE: DASHBOARD ===== -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h1>نظرة عامة — الفجوة التعليمية 2023</h1>
+        <p>بيانات مقارنة شاملة بين القطاع البدوي والقطاع اليهودي في منطقة النقب</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card kpi-danger">
+          <div class="kpi-icon">📉</div>
+          <div class="kpi-value" id="kpi-dropout">--</div>
+          <div class="kpi-label">معدل التسرب البدوي</div>
+          <div class="kpi-sub" id="kpi-dropout-gap">الفجوة مع القطاع اليهودي</div>
+        </div>
+        <div class="kpi-card kpi-warning">
+          <div class="kpi-icon">🎓</div>
+          <div class="kpi-value" id="kpi-bagrut">--</div>
+          <div class="kpi-label">معدل البجروت البدوي</div>
+          <div class="kpi-sub" id="kpi-bagrut-gap">الفجوة مع القطاع اليهودي</div>
+        </div>
+        <div class="kpi-card kpi-info">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-value" id="kpi-funding">--</div>
+          <div class="kpi-label">التمويل / طالب / سنة</div>
+          <div class="kpi-sub" id="kpi-funding-gap">الفجوة في التمويل</div>
+        </div>
+        <div class="kpi-card kpi-primary">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-value" id="kpi-students">--</div>
+          <div class="kpi-label">إجمالي الطلاب البدو</div>
+          <div class="kpi-sub">في منطقة النقب</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">📈 تطور معدل البجروت (2018-2023)</div>
+          <canvas id="chart-bagrut-trend"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">📉 تطور معدل التسرب (2018-2023)</div>
+          <canvas id="chart-dropout-trend"></canvas>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card chart-wide">
+          <div class="chart-title">💸 الفجوة في التمويل (شيكل/طالب/سنة)</div>
+          <canvas id="chart-funding-gap"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">🏆 مؤشر جودة المناطق</div>
+          <canvas id="chart-quality-radar"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: SCHOOLS ===== -->
+    <section id="page-schools" class="page">
+      <div class="page-header">
+        <h1>قاعدة بيانات المدارس</h1>
+        <p>تقييم وتصنيف جميع المدارس حسب مؤشرات الأداء</p>
+      </div>
+
+      <div class="filter-bar">
+        <select id="filter-sector" onchange="filterSchools()">
+          <option value="">جميع القطاعات</option>
+          <option value="بدوي">بدوي</option>
+          <option value="يهودي">يهودي</option>
+          <option value="مختلط">مختلط</option>
+        </select>
+        <select id="filter-level" onchange="filterSchools()">
+          <option value="">جميع المراحل</option>
+          <option value="ابتدائي">ابتدائي</option>
+          <option value="متوسط">متوسط</option>
+          <option value="ثانوي">ثانوي</option>
+        </select>
+        <input type="text" id="filter-search" placeholder="🔍 ابحث عن مدرسة..." onkeyup="filterSchools()" />
+      </div>
+
+      <div class="schools-grid" id="schools-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- ===== PAGE: GAP ANALYSIS ===== -->
+    <section id="page-gap" class="page">
+      <div class="page-header">
+        <h1>تحليل الفجوة التعليمية</h1>
+        <p>مقارنة شاملة بين القطاع البدوي والقطاع اليهودي في جميع المؤشرات</p>
+      </div>
+
+      <div class="insight-box" id="gap-insight">
+        <div class="insight-icon">💡</div>
+        <div class="insight-text">جاري تحميل التحليل...</div>
+      </div>
+
+      <div id="gap-metrics-grid" class="gap-grid">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card chart-wide">
+          <div class="chart-title">⚖️ مقارنة المؤشرات: بدوي مقابل يهودي</div>
+          <canvas id="chart-gap-bar"></canvas>
+        </div>
+      </div>
+
+      <div class="section-title">⚠️ المدارس الأعلى خطراً</div>
+      <div id="high-risk-schools" class="schools-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- ===== PAGE: AI PREDICT ===== -->
+    <section id="page-predict" class="page">
+      <div class="page-header">
+        <h1>توقعات الذكاء الاصطناعي</h1>
+        <p>أدخل بيانات المدرسة وسيحلل النموذج وضعها ويقدم توصيات</p>
+      </div>
+
+      <div class="predict-layout">
+        <div class="predict-form card">
+          <h3>📋 بيانات المدرسة</h3>
+
+          <div class="form-group">
+            <label>القطاع</label>
+            <select id="p-sector">
+              <option value="بدوي">بدوي</option>
+              <option value="يهودي">يهودي</option>
+              <option value="مختلط">مختلط</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التمويل / طالب / سنة (شيكل)</label>
+            <input type="number" id="p-funding" value="8600" min="5000" max="25000" />
+            <input type="range" min="5000" max="25000" value="8600" step="100"
+              oninput="document.getElementById('p-funding').value=this.value" />
+          </div>
+          <div class="form-group">
+            <label>متوسط حجم الصف</label>
+            <input type="number" id="p-class-size" value="30" min="15" max="45" />
+            <input type="range" min="15" max="45" value="30"
+              oninput="document.getElementById('p-class-size').value=this.value" />
+          </div>
+          <div class="form-group">
+            <label>جودة المعلمين (0-100)</label>
+            <input type="number" id="p-teacher" value="65" min="0" max="100" />
+            <input type="range" min="0" max="100" value="65"
+              oninput="document.getElementById('p-teacher').value=this.value" />
+          </div>
+          <div class="form-group">
+            <label>الموارد الرقمية (0-100)</label>
+            <input type="number" id="p-digital" value="50" min="0" max="100" />
+            <input type="range" min="0" max="100" value="50"
+              oninput="document.getElementById('p-digital').value=this.value" />
+          </div>
+          <div class="form-group">
+            <label>البنية التحتية (0-100)</label>
+            <input type="number" id="p-infra" value="60" min="0" max="100" />
+            <input type="range" min="0" max="100" value="60"
+              oninput="document.getElementById('p-infra').value=this.value" />
+          </div>
+          <div class="form-group">
+            <label>معدل الفقر (0-1)</label>
+            <input type="number" id="p-poverty" value="0.6" min="0" max="1" step="0.05" />
+          </div>
+          <div class="form-group">
+            <label>المسافة من المدينة (كم)</label>
+            <input type="number" id="p-distance" value="15" min="0" max="100" />
+          </div>
+          <div class="form-group">
+            <label>معدل البجروت الحالي (%)</label>
+            <input type="number" id="p-bagrut" value="40" min="0" max="100" />
+          </div>
+
+          <button class="btn-primary btn-full" onclick="runPrediction()">
+            🤖 تحليل بالذكاء الاصطناعي
+          </button>
+        </div>
+
+        <div class="predict-results" id="predict-results">
+          <div class="empty-state">
+            <div class="empty-icon">🤖</div>
+            <p>أدخل بيانات المدرسة وانقر "تحليل" لرؤية التوقعات</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: RECOMMENDER ===== -->
+    <section id="page-recommender" class="page">
+      <div class="page-header">
+        <h1>نظام اختيار المدرسة</h1>
+        <p>أدخل معلوماتك وسنقترح عليك أفضل المدارس المناسبة</p>
+      </div>
+
+      <div class="predict-layout">
+        <div class="predict-form card">
+          <h3>👨‍👩‍👧 معلومات الأسرة</h3>
+
+          <div class="form-group">
+            <label>موقعك (المنطقة)</label>
+            <select id="r-location">
+              <option value="رهط">رهط</option>
+              <option value="هرة">هرة</option>
+              <option value="لقية">لقية</option>
+              <option value="شقيب السلام">شقيب السلام</option>
+              <option value="بئر السبع">بئر السبع</option>
+              <option value="عراد">عراد</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الدخل الشهري للأسرة</label>
+            <select id="r-income">
+              <option value="منخفض">منخفض (أقل من 5000 ₪)</option>
+              <option value="متوسط" selected>متوسط (5000-10000 ₪)</option>
+              <option value="مرتفع">مرتفع (أكثر من 10000 ₪)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نوع التعليم المطلوب</label>
+            <select id="r-edu-type">
+              <option value="حكومية">حكومية</option>
+              <option value="خاصة">خاصة</option>
+              <option value="">الكل</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>عمر الطفل</label>
+            <select id="r-age">
+              <option value="6-12">6-12 سنة (ابتدائي)</option>
+              <option value="12-15">12-15 سنة (متوسط)</option>
+              <option value="15-18">15-18 سنة (ثانوي)</option>
+            </select>
+          </div>
+
+          <button class="btn-primary btn-full" onclick="runRecommender()">
+            🔍 ابحث عن أفضل مدرسة
+          </button>
+        </div>
+
+        <div class="predict-results" id="recommender-results">
+          <div class="empty-state">
+            <div class="empty-icon">🏫</div>
+            <p>أدخل معلوماتك للحصول على توصيات مخصصة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: REPORTS ===== -->
+    <section id="page-reports" class="page">
+      <div class="page-header">
+        <h1>التقارير والإحصاءات</h1>
+        <p>تقارير دورية جاهزة للتنزيل والمشاركة</p>
+      </div>
+
+      <div class="reports-grid">
+        <div class="report-card card" onclick="generateReport('gap')">
+          <div class="report-icon">📊</div>
+          <div class="report-title">تقرير الفجوة التعليمية 2023</div>
+          <div class="report-desc">مقارنة شاملة بين القطاعات مع التوصيات</div>
+          <div class="report-tag">PDF جاهز</div>
+        </div>
+        <div class="report-card card" onclick="generateReport('dropout')">
+          <div class="report-icon">⚠️</div>
+          <div class="report-title">تقرير التسرب المدرسي</div>
+          <div class="report-desc">أسباب التسرب، المدارس الأعلى خطراً، والحلول</div>
+          <div class="report-tag">تحليل AI</div>
+        </div>
+        <div class="report-card card" onclick="generateReport('funding')">
+          <div class="report-icon">💰</div>
+          <div class="report-title">تقرير التمويل والإنفاق</div>
+          <div class="report-desc">توزيع الميزانية والفجوة بين القطاعات</div>
+          <div class="report-tag">بيانات حكومية</div>
+        </div>
+        <div class="report-card card" onclick="generateReport('quality')">
+          <div class="report-icon">🏆</div>
+          <div class="report-title">تصنيف جودة المدارس</div>
+          <div class="report-desc">تصنيف شامل لجميع المدارس حسب المؤشرات</div>
+          <div class="report-tag">تقرير سنوي</div>
+        </div>
+        <div class="report-card card" onclick="generateReport('municipal')">
+          <div class="report-icon">🏛️</div>
+          <div class="report-title">تقرير استشاري للبلديات</div>
+          <div class="report-desc">توصيات سياسات تعليمية مخصصة لكل بلدية</div>
+          <div class="report-tag">استشاري</div>
+        </div>
+        <div class="report-card card" onclick="generateReport('research')">
+          <div class="report-icon">🔬</div>
+          <div class="report-title">حزمة البيانات للباحثين</div>
+          <div class="report-desc">API + CSV + تحليلات جاهزة للبحث الأكاديمي</div>
+          <div class="report-tag">API + CSV</div>
+        </div>
+      </div>
+
+      <div id="report-output" class="report-output hidden"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- School Detail Modal -->
+<div class="modal-overlay" id="school-modal" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"><!-- filled by JS --></div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
