@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin — NaqabEdu AI</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">🎓</div>
+    <h2>Super Admin</h2>
+    <p>NaqabEdu AI — لوحة الإدارة المركزية</p>
+    <div class="form-group">
+      <label>اسم المستخدم</label>
+      <input type="text" id="admin-user" placeholder="admin" />
+    </div>
+    <div class="form-group">
+      <label>كلمة المرور</label>
+      <input type="password" id="admin-pass" placeholder="••••••••" />
+    </div>
+    <button class="btn-login" onclick="adminLogin()">دخول</button>
+    <div class="login-hint">بيانات التجربة: admin / admin123</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-wrapper hidden" id="admin-panel">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <span>🎓</span>
+      <div>
+        <div class="admin-logo-title">NaqabEdu AI</div>
+        <div class="admin-logo-sub">Super Admin</div>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="nav-section-label">الإدارة</div>
+      <a class="admin-nav-item active" data-tab="overview">📊 نظرة عامة</a>
+      <a class="admin-nav-item" data-tab="schools-mgmt">🏫 إدارة المدارس</a>
+      <a class="admin-nav-item" data-tab="users">👥 المستخدمون</a>
+      <a class="admin-nav-item" data-tab="content">✏️ المحتوى والنصوص</a>
+      <div class="nav-section-label">الإعدادات</div>
+      <a class="admin-nav-item" data-tab="platform">⚙️ إعدادات المنصة</a>
+      <a class="admin-nav-item" data-tab="ai-config">🤖 إعدادات AI</a>
+      <a class="admin-nav-item" data-tab="appearance">🎨 المظهر</a>
+      <a class="admin-nav-item" data-tab="api-keys">🔑 مفاتيح API</a>
+      <div class="nav-section-label">التقارير</div>
+      <a class="admin-nav-item" data-tab="analytics">📈 الإحصاءات</a>
+      <a class="admin-nav-item" data-tab="logs">📋 سجل العمليات</a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <div class="admin-user-info">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-user-name">Super Admin</div>
+          <div class="admin-user-role">المدير العام</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="adminLogout()">تسجيل خروج</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-breadcrumb" id="admin-breadcrumb">نظرة عامة</div>
+      <div class="admin-topbar-actions">
+        <div class="status-dot">● النظام يعمل</div>
+        <button class="btn-save-all" onclick="saveAll()">💾 حفظ جميع التغييرات</button>
+      </div>
+    </div>
+
+    <!-- ===== TAB: OVERVIEW ===== -->
+    <div class="admin-tab active" id="tab-overview">
+      <div class="tab-header">
+        <h2>📊 نظرة عامة على المنصة</h2>
+        <p>مؤشرات النظام والإحصاءات الحية</p>
+      </div>
+
+      <div class="admin-kpi-grid">
+        <div class="admin-kpi">
+          <div class="akpi-icon">👥</div>
+          <div class="akpi-val">1,247</div>
+          <div class="akpi-label">إجمالي المستخدمين</div>
+          <div class="akpi-trend up">+12% هذا الشهر</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="akpi-icon">🏫</div>
+          <div class="akpi-val">10</div>
+          <div class="akpi-label">المدارس في قاعدة البيانات</div>
+          <div class="akpi-trend">آخر تحديث: اليوم</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="akpi-icon">🤖</div>
+          <div class="akpi-val">3,891</div>
+          <div class="akpi-label">طلبات AI هذا الشهر</div>
+          <div class="akpi-trend up">+28%</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="akpi-icon">📡</div>
+          <div class="akpi-val">99.8%</div>
+          <div class="akpi-label">وقت تشغيل API</div>
+          <div class="akpi-trend up">ممتاز</div>
+        </div>
+      </div>
+
+      <div class="admin-panels">
+        <div class="admin-panel">
+          <div class="panel-title">⚡ إجراءات سريعة</div>
+          <div class="quick-actions">
+            <button class="qa-btn" onclick="showTab('schools-mgmt')">🏫 إضافة مدرسة جديدة</button>
+            <button class="qa-btn" onclick="showTab('users')">👤 إضافة مستخدم</button>
+            <button class="qa-btn" onclick="showTab('content')">✏️ تعديل محتوى الصفحة الرئيسية</button>
+            <button class="qa-btn" onclick="showTab('ai-config')">🤖 ضبط إعدادات AI</button>
+            <button class="qa-btn" onclick="exportData()">📤 تصدير جميع البيانات</button>
+            <button class="qa-btn danger" onclick="clearCache()">🗑️ مسح الكاش</button>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-title">📋 آخر النشاطات</div>
+          <div class="activity-log">
+            <div class="log-item"><span class="log-time">منذ 5 دقائق</span> <span>مستخدم جديد سجّل: باحث من جامعة بن غوريون</span></div>
+            <div class="log-item"><span class="log-time">منذ 23 دقيقة</span> <span>تحديث بيانات مدرسة هرة</span></div>
+            <div class="log-item"><span class="log-time">منذ 1 ساعة</span> <span>طلب تقرير PDF — بلدية رهط</span></div>
+            <div class="log-item"><span class="log-time">منذ 2 ساعة</span> <span>نموذج AI شغّل 47 تحليلاً</span></div>
+            <div class="log-item"><span class="log-time">البارحة</span> <span>تحديث قاعدة بيانات المدارس 2023</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: SCHOOLS MGMT ===== -->
+    <div class="admin-tab" id="tab-schools-mgmt">
+      <div class="tab-header">
+        <h2>🏫 إدارة المدارس</h2>
+        <p>إضافة، تعديل، وحذف بيانات المدارس</p>
+      </div>
+
+      <div class="admin-toolbar">
+        <button class="btn-admin-primary" onclick="openAddSchool()">+ إضافة مدرسة</button>
+        <button class="btn-admin-outline" onclick="importCSV()">📤 استيراد CSV</button>
+        <input type="text" placeholder="🔍 بحث عن مدرسة..." id="school-search" oninput="filterAdminSchools()" class="admin-search" />
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="admin-schools-table">
+          <thead>
+            <tr>
+              <th>المدرسة</th>
+              <th>المنطقة</th>
+              <th>القطاع</th>
+              <th>التسرب</th>
+              <th>البجروت</th>
+              <th>النقاط</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="admin-schools-tbody">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add/Edit School Modal -->
+      <div class="admin-modal hidden" id="school-form-modal">
+        <div class="admin-modal-content">
+          <div class="admin-modal-header">
+            <h3 id="school-form-title">إضافة مدرسة جديدة</h3>
+            <button onclick="closeSchoolForm()">✕</button>
+          </div>
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label>اسم المدرسة (عربي)</label>
+              <input type="text" id="sf-name" placeholder="مدرسة النقب" />
+            </div>
+            <div class="form-group">
+              <label>المنطقة</label>
+              <input type="text" id="sf-region" placeholder="رهط" />
+            </div>
+            <div class="form-group">
+              <label>القطاع</label>
+              <select id="sf-sector">
+                <option value="بدوي">بدوي</option>
+                <option value="يهودي">يهودي</option>
+                <option value="مختلط">مختلط</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المرحلة</label>
+              <select id="sf-level">
+                <option value="ابتدائي">ابتدائي</option>
+                <option value="متوسط">متوسط</option>
+                <option value="ثانوي">ثانوي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>النوع</label>
+              <select id="sf-type">
+                <option value="حكومية">حكومية</option>
+                <option value="خاصة">خاصة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>عدد الطلاب</label>
+              <input type="number" id="sf-students" placeholder="400" />
+            </div>
+            <div class="form-group">
+              <label>التمويل/طالب (₪)</label>
+              <input type="number" id="sf-funding" placeholder="8600" />
+            </div>
+            <div class="form-group">
+              <label>معدل التسرب (%)</label>
+              <input type="number" id="sf-dropout" placeholder="17.8" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label>معدل البجروت (%)</label>
+              <input type="number" id="sf-bagrut" placeholder="41.2" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label>جودة المعلمين (0-100)</label>
+              <input type="number" id="sf-teacher" placeholder="65" />
+            </div>
+            <div class="form-group">
+              <label>البنية التحتية (0-100)</label>
+              <input type="number" id="sf-infra" placeholder="60" />
+            </div>
+            <div class="form-group">
+              <label>الموارد الرقمية (0-100)</label>
+              <input type="number" id="sf-digital" placeholder="50" />
+            </div>
+          </div>
+          <div class="admin-modal-footer">
+            <button class="btn-admin-outline" onclick="closeSchoolForm()">إلغاء</button>
+            <button class="btn-admin-primary" onclick="saveSchool()">💾 حفظ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: USERS ===== -->
+    <div class="admin-tab" id="tab-users">
+      <div class="tab-header">
+        <h2>👥 إدارة المستخدمين</h2>
+        <p>التحكم في الصلاحيات والاشتراكات</p>
+      </div>
+      <div class="admin-toolbar">
+        <button class="btn-admin-primary" onclick="showAddUser()">+ مستخدم جديد</button>
+        <input type="text" placeholder="🔍 بحث..." class="admin-search" />
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>المستخدم</th><th>البريد</th><th>نوع الحساب</th><th>الخطة</th><th>تاريخ الانضمام</th><th>الحالة</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>د. أحمد خالد</td>
+              <td>ahmad@bgu.ac.il</td>
+              <td><span class="badge-type">باحث</span></td>
+              <td><span class="badge-plan pro">مؤسسي</span></td>
+              <td>2024-01-15</td>
+              <td><span class="badge-status active">نشط</span></td>
+              <td><button class="btn-tiny">تعديل</button> <button class="btn-tiny danger">حذف</button></td>
+            </tr>
+            <tr>
+              <td>بلدية رهط</td>
+              <td>education@rahat.muni.il</td>
+              <td><span class="badge-type">حكومي</span></td>
+              <td><span class="badge-plan enterprise">بحثي</span></td>
+              <td>2024-02-01</td>
+              <td><span class="badge-status active">نشط</span></td>
+              <td><button class="btn-tiny">تعديل</button> <button class="btn-tiny danger">حذف</button></td>
+            </tr>
+            <tr>
+              <td>إسماعيل العمري</td>
+              <td>ismail@activist.org</td>
+              <td><span class="badge-type">ناشط</span></td>
+              <td><span class="badge-plan free">مجاني</span></td>
+              <td>2024-02-10</td>
+              <td><span class="badge-status active">نشط</span></td>
+              <td><button class="btn-tiny">تعديل</button> <button class="btn-tiny danger">حذف</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== TAB: CONTENT ===== -->
+    <div class="admin-tab" id="tab-content">
+      <div class="tab-header">
+        <h2>✏️ إدارة المحتوى</h2>
+        <p>تعديل نصوص وإعلانات الموقع بدون الدخول للكود</p>
+      </div>
+
+      <div class="content-editor-grid">
+        <div class="content-section-card">
+          <div class="cs-title">🏠 الصفحة الرئيسية — Hero</div>
+          <div class="form-group">
+            <label>عنوان الموقع (عربي)</label>
+            <input type="text" id="ct-hero-title-ar" value="منصة تحليلات التعليم للقطاع البدوي في النقب" />
+          </div>
+          <div class="form-group">
+            <label>عنوان الموقع (عبري)</label>
+            <input type="text" id="ct-hero-title-he" value="פלטפורמת ניתוח חינוך למגזר הבדואי בנגב" />
+          </div>
+          <div class="form-group">
+            <label>عنوان الموقع (إنجليزي)</label>
+            <input type="text" id="ct-hero-title-en" value="Education Analytics Platform for the Bedouin Sector" />
+          </div>
+          <div class="form-group">
+            <label>وصف Hero (عربي)</label>
+            <textarea id="ct-hero-desc" rows="3">بيانات حقيقية. تحليلات AI. قرارات أفضل.</textarea>
+          </div>
+          <button class="btn-admin-primary" onclick="saveContent('hero')">💾 حفظ Hero</button>
+        </div>
+
+        <div class="content-section-card">
+          <div class="cs-title">📣 إعلان الطوارئ</div>
+          <div class="form-group">
+            <label>تفعيل إعلان الطوارئ</label>
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="ct-alert-enabled" />
+                <span class="toggle-slider"></span>
+              </label>
+              <span id="alert-status">معطّل</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>نص الإعلان</label>
+            <input type="text" id="ct-alert-text" placeholder="تحديث مهم: تم إضافة بيانات 2024..." />
+          </div>
+          <div class="form-group">
+            <label>نوع الإعلان</label>
+            <select id="ct-alert-type">
+              <option value="info">معلومات</option>
+              <option value="warning">تحذير</option>
+              <option value="success">نجاح</option>
+            </select>
+          </div>
+          <button class="btn-admin-primary" onclick="saveContent('alert')">💾 حفظ الإعلان</button>
+        </div>
+
+        <div class="content-section-card">
+          <div class="cs-title">📞 معلومات التواصل</div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="ct-email" value="info@negev-edu-ai.com" />
+          </div>
+          <div class="form-group">
+            <label>رقم واتساب</label>
+            <input type="text" id="ct-whatsapp" value="+972-50-XXX-XXXX" />
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" id="ct-address" value="النقب — إسرائيل" />
+          </div>
+          <button class="btn-admin-primary" onclick="saveContent('contact')">💾 حفظ</button>
+        </div>
+
+        <div class="content-section-card">
+          <div class="cs-title">💰 إعدادات الأسعار</div>
+          <div class="form-group">
+            <label>سعر الخطة المؤسسية (₪/شهر)</label>
+            <input type="number" id="ct-price-pro" value="499" />
+          </div>
+          <div class="form-group">
+            <label>رسالة الخطة المجانية</label>
+            <input type="text" id="ct-price-free-msg" value="للأبد مجاناً" />
+          </div>
+          <div class="form-group">
+            <label>تفعيل خصم خاص</label>
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="ct-discount-enabled" />
+                <span class="toggle-slider"></span>
+              </label>
+              <span>خصم 20% لفترة محدودة</span>
+            </div>
+          </div>
+          <button class="btn-admin-primary" onclick="saveContent('pricing')">💾 حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: PLATFORM SETTINGS ===== -->
+    <div class="admin-tab" id="tab-platform">
+      <div class="tab-header">
+        <h2>⚙️ إعدادات المنصة</h2>
+        <p>التحكم في سلوك المنصة والميزات المتاحة</p>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-title">🌍 اللغة واتجاه النص</div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">اللغة الافتراضية</div>
+              <div class="setting-desc">اللغة التي تظهر للزوار الجدد</div>
+            </div>
+            <select id="st-default-lang" class="setting-control">
+              <option value="ar" selected>العربية</option>
+              <option value="he">العبرية</option>
+              <option value="en">الإنجليزية</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">تمكين العبرية</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-enable-he" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">تمكين الإنجليزية</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-enable-en" checked /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">🔒 الوصول والأمان</div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">التسجيل المفتوح</div>
+              <div class="setting-desc">السماح للجميع بإنشاء حساب</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-open-reg" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">وضع الصيانة</div>
+              <div class="setting-desc">إيقاف الموقع مؤقتاً</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-maintenance" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">تسجيل دخول بالجوجل</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-google-auth" checked /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">📊 الميزات المتاحة</div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">توقعات AI (للمجانيين)</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-ai-free" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">تصدير PDF</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-pdf" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">API عام</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-public-api" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">نظام اختيار المدرسة</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-recommender" checked /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">📱 الموبايل والتطبيق</div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">إظهار رابط تحميل iOS</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-ios" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">إظهار رابط تحميل Android</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="st-android" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="form-group" style="margin-top:12px">
+            <label>رابط App Store</label>
+            <input type="url" id="st-ios-url" placeholder="https://apps.apple.com/..." />
+          </div>
+          <div class="form-group">
+            <label>رابط Google Play</label>
+            <input type="url" id="st-android-url" placeholder="https://play.google.com/..." />
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-admin-primary btn-full" onclick="savePlatformSettings()" style="margin-top:24px">
+        💾 حفظ جميع إعدادات المنصة
+      </button>
+    </div>
+
+    <!-- ===== TAB: AI CONFIG ===== -->
+    <div class="admin-tab" id="tab-ai-config">
+      <div class="tab-header">
+        <h2>🤖 إعدادات الذكاء الاصطناعي</h2>
+        <p>ضبط نماذج التنبؤ ومعاملاتها</p>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-title">📉 نموذج التسرب</div>
+          <div class="form-group">
+            <label>حد الخطر العالي (%)</label>
+            <input type="number" id="ai-high-risk" value="20" min="5" max="50" />
+          </div>
+          <div class="form-group">
+            <label>حد الخطر المتوسط (%)</label>
+            <input type="number" id="ai-mid-risk" value="10" min="2" max="30" />
+          </div>
+          <div class="form-group">
+            <label>وزن التمويل في النموذج</label>
+            <input type="range" id="ai-w-funding" min="0" max="1" step="0.05" value="0.28" />
+            <span id="ai-w-funding-val">28%</span>
+          </div>
+          <div class="form-group">
+            <label>وزن جودة المعلمين</label>
+            <input type="range" id="ai-w-teacher" min="0" max="1" step="0.05" value="0.23" />
+            <span id="ai-w-teacher-val">23%</span>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">🎓 نموذج البجروت</div>
+          <div class="form-group">
+            <label>المتوسط الوطني المرجعي (%)</label>
+            <input type="number" id="ai-national-avg" value="67.5" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>متوسط القطاع البدوي (%)</label>
+            <input type="number" id="ai-bedouin-avg" value="41.2" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>متوسط القطاع اليهودي (%)</label>
+            <input type="number" id="ai-jewish-avg" value="76.8" step="0.1" />
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">🔄 إعادة تدريب النماذج</div>
+          <p style="font-size:0.82rem;color:#94a3b8;margin-bottom:16px">
+            يمكنك إعادة تدريب نماذج AI على أحدث البيانات
+          </p>
+          <div class="setting-item">
+            <div>
+              <div class="setting-label">إعادة التدريب التلقائي</div>
+              <div class="setting-desc">كل أسبوع عند إضافة بيانات جديدة</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="ai-auto-retrain" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <button class="btn-admin-primary" style="margin-top:16px;width:100%" onclick="retrainModels()">
+            🔄 إعادة التدريب الآن
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: APPEARANCE ===== -->
+    <div class="admin-tab" id="tab-appearance">
+      <div class="tab-header">
+        <h2>🎨 إعدادات المظهر</h2>
+        <p>تخصيص ألوان وشعار المنصة</p>
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="settings-title">🎨 الألوان الرئيسية</div>
+          <div class="form-group">
+            <label>اللون الأساسي</label>
+            <div class="color-pick-wrap">
+              <input type="color" id="color-primary" value="#6366f1" oninput="previewColor('primary', this.value)" />
+              <input type="text" id="color-primary-hex" value="#6366f1" oninput="syncColor('primary', this.value)" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>لون النجاح</label>
+            <div class="color-pick-wrap">
+              <input type="color" id="color-success" value="#22c55e" />
+              <input type="text" value="#22c55e" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>لون التحذير</label>
+            <div class="color-pick-wrap">
+              <input type="color" id="color-warning" value="#f59e0b" />
+              <input type="text" value="#f59e0b" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>لون الخطر</label>
+            <div class="color-pick-wrap">
+              <input type="color" id="color-danger" value="#ef4444" />
+              <input type="text" value="#ef4444" />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">🏷️ الشعار والهوية</div>
+          <div class="form-group">
+            <label>اسم المنصة</label>
+            <input type="text" id="brand-name" value="NaqabEdu AI" />
+          </div>
+          <div class="form-group">
+            <label>شعار بالإيموجي</label>
+            <input type="text" id="brand-emoji" value="🎓" maxlength="2" />
+          </div>
+          <div class="form-group">
+            <label>الوصف المختصر</label>
+            <input type="text" id="brand-tagline" value="منصة تحليلات التعليم البدوي" />
+          </div>
+          <div class="form-group">
+            <label>رفع شعار (Logo)</label>
+            <div class="upload-zone" onclick="document.getElementById('logo-upload').click()">
+              <div>📁 اسحب الشعار هنا أو انقر للرفع</div>
+              <div style="font-size:0.75rem;color:#64748b">PNG, SVG — حد أقصى 1MB</div>
+            </div>
+            <input type="file" id="logo-upload" accept=".png,.svg,.jpg" hidden />
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-title">👁️ معاينة</div>
+          <div class="preview-box" id="brand-preview">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+              <span id="preview-emoji" style="font-size:2rem">🎓</span>
+              <div>
+                <div id="preview-name" style="font-weight:800;font-size:1.1rem">NaqabEdu AI</div>
+                <div id="preview-tagline" style="font-size:0.75rem;color:#94a3b8">منصة تحليلات التعليم البدوي</div>
+              </div>
+            </div>
+            <div style="height:40px;border-radius:8px;background:var(--preview-primary,#6366f1);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem">
+              اللون الأساسي — Primary Color
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-admin-primary" onclick="saveAppearance()">💾 حفظ المظهر</button>
+    </div>
+
+    <!-- ===== TAB: API KEYS ===== -->
+    <div class="admin-tab" id="tab-api-keys">
+      <div class="tab-header">
+        <h2>🔑 مفاتيح API</h2>
+        <p>إدارة مفاتيح الوصول للباحثين والمؤسسات</p>
+      </div>
+      <div class="admin-toolbar">
+        <button class="btn-admin-primary" onclick="generateKey()">+ توليد مفتاح جديد</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>المستخدم</th><th>المفتاح</th><th>الصلاحيات</th><th>الطلبات/يوم</th><th>آخر استخدام</th><th>الحالة</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>د. أحمد خالد</td>
+              <td><code class="api-key">edu_ak_••••••••••••abc123</code></td>
+              <td>قراءة + كتابة</td>
+              <td>1000</td>
+              <td>منذ 2 ساعة</td>
+              <td><span class="badge-status active">نشط</span></td>
+              <td><button class="btn-tiny">تعطيل</button> <button class="btn-tiny danger">حذف</button></td>
+            </tr>
+            <tr>
+              <td>بلدية رهط</td>
+              <td><code class="api-key">edu_rh_••••••••••••xyz789</code></td>
+              <td>قراءة فقط</td>
+              <td>غير محدود</td>
+              <td>منذ يوم</td>
+              <td><span class="badge-status active">نشط</span></td>
+              <td><button class="btn-tiny">تعطيل</button> <button class="btn-tiny danger">حذف</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== TAB: ANALYTICS ===== -->
+    <div class="admin-tab" id="tab-analytics">
+      <div class="tab-header">
+        <h2>📈 إحصاءات الاستخدام</h2>
+        <p>تحليل استخدام المنصة وسلوك المستخدمين</p>
+      </div>
+      <div class="admin-kpi-grid">
+        <div class="admin-kpi">
+          <div class="akpi-icon">👁️</div>
+          <div class="akpi-val">8,934</div>
+          <div class="akpi-label">زيارات هذا الشهر</div>
+          <div class="akpi-trend up">+34%</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="akpi-icon">⏱️</div>
+          <div class="akpi-val">4:32</div>
+          <div class="akpi-label">متوسط وقت الجلسة</div>
+          <div class="akpi-trend up">+12%</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="akpi-icon">📊</div>
+          <div class="akpi-val">73%</div>
+          <div class="akpi-label">استخدام لوحة التحكم</div>
+          <div class="akpi-trend">الصفحة الأكثر زيارة</div>
+        </div>
+        <div class="admin-kpi">
+          <div class="akpi-icon">💳</div>
+          <div class="akpi-val">₪14,970</div>
+          <div class="akpi-label">إيرادات هذا الشهر</div>
+          <div class="akpi-trend up">+22%</div>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="panel-title">📍 أكثر الصفحات زيارة</div>
+        <div class="page-stats">
+          <div class="page-stat-item">
+            <span>لوحة التحكم</span>
+            <div class="mini-bar"><div style="width:73%;background:#6366f1"></div></div>
+            <span>73%</span>
+          </div>
+          <div class="page-stat-item">
+            <span>تحليل الفجوة</span>
+            <div class="mini-bar"><div style="width:56%;background:#f59e0b"></div></div>
+            <span>56%</span>
+          </div>
+          <div class="page-stat-item">
+            <span>توقعات AI</span>
+            <div class="mini-bar"><div style="width:45%;background:#22c55e"></div></div>
+            <span>45%</span>
+          </div>
+          <div class="page-stat-item">
+            <span>قاعدة المدارس</span>
+            <div class="mini-bar"><div style="width:38%;background:#38bdf8"></div></div>
+            <span>38%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: LOGS ===== -->
+    <div class="admin-tab" id="tab-logs">
+      <div class="tab-header">
+        <h2>📋 سجل العمليات</h2>
+        <p>تتبع جميع الأنشطة على المنصة</p>
+      </div>
+      <div class="logs-container">
+        <div class="log-entry info">[2024-02-28 10:23:15] INFO — مستخدم جديد: ahmad@bgu.ac.il</div>
+        <div class="log-entry info">[2024-02-28 10:18:42] INFO — AI prediction request: school S002</div>
+        <div class="log-entry warning">[2024-02-28 09:55:11] WARN — Rate limit warning: API key edu_rh_...</div>
+        <div class="log-entry info">[2024-02-28 09:30:00] INFO — Auto-backup completed</div>
+        <div class="log-entry info">[2024-02-28 08:45:22] INFO — School data updated: S005 شقيب السلام</div>
+        <div class="log-entry error">[2024-02-27 22:10:05] ERROR — Failed login attempt: unknown@test.com</div>
+        <div class="log-entry info">[2024-02-27 18:30:00] INFO — PDF report generated: بلدية رهط</div>
+        <div class="log-entry info">[2024-02-27 15:22:44] INFO — New subscription: Institutional plan</div>
+      </div>
+    </div>
+
+  </div><!-- end admin-main -->
+</div><!-- end admin-wrapper -->
+
+<div class="admin-toast hidden" id="admin-toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
